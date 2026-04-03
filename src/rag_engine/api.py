@@ -15,7 +15,6 @@ from rag_engine.models import (
     IndexResponse,
     QueryRequest,
     QueryResponse,
-    SearchResult,
 )
 
 
