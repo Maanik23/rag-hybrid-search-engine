@@ -1,4 +1,4 @@
-"""BM25 sparse retrieval — keyword-based ranking without embeddings."""
+"""BM25 sparse retrieval. Keyword-based ranking without embeddings."""
 
 from __future__ import annotations
 
