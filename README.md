@@ -64,7 +64,7 @@ pip install -e ".[dev]"
 docker compose up postgres -d
 
 cp .env.example .env
-# Edit .env — add your OpenAI API key
+# Edit .env: add your OpenAI API key
 
 uvicorn rag_engine.api:create_app --factory --reload
 ```
@@ -111,7 +111,7 @@ async def main():
 
     results, mode = await engine.search("vector database")
     for r in results:
-        print(f"[{mode.value}] {r.score:.4f} — {r.content[:80]}")
+        print(f"[{mode.value}] {r.score:.4f}: {r.content[:80]}")
 
 asyncio.run(main())
 ```
@@ -124,7 +124,7 @@ All settings via environment variables (prefix: `RAG_`):
 |---|---|---|
 | `RAG_EMBEDDING_PROVIDER` | `openai` | Embedding provider |
 | `RAG_EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model |
-| `RAG_API_KEY` | — | API key for embeddings |
+| `RAG_API_KEY` |: | API key for embeddings |
 | `RAG_DATABASE_URL` | `postgresql+psycopg://...` | PostgreSQL + PGVector connection |
 | `RAG_DENSE_TOP_K` | `10` | Dense retriever candidate count |
 | `RAG_SPARSE_TOP_K` | `10` | Sparse retriever candidate count |
@@ -141,11 +141,11 @@ ruff check src/ tests/
 
 ## Tech Stack
 
-- **[PGVector](https://github.com/pgvector/pgvector)** — PostgreSQL vector similarity extension
-- **[BM25 (rank-bm25)](https://github.com/dorianbrown/rank_bm25)** — Okapi BM25 sparse retrieval
-- **[LangChain](https://github.com/langchain-ai/langchain)** — Embedding model abstraction
-- **[FastAPI](https://fastapi.tiangolo.com/)** — Async REST API
-- **[Pydantic v2](https://docs.pydantic.dev/)** — Typed models and configuration
+- **[PGVector](https://github.com/pgvector/pgvector)**: PostgreSQL vector similarity extension
+- **[BM25 (rank-bm25)](https://github.com/dorianbrown/rank_bm25)**: Okapi BM25 sparse retrieval
+- **[LangChain](https://github.com/langchain-ai/langchain)**: Embedding model abstraction
+- **[FastAPI](https://fastapi.tiangolo.com/)**: Async REST API
+- **[Pydantic v2](https://docs.pydantic.dev/)**: Typed models and configuration
 
 ## License
 
