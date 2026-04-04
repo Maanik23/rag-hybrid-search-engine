@@ -1,10 +1,10 @@
-"""Hybrid retrieval — fuses dense and sparse results via Reciprocal Rank Fusion.
+"""Hybrid retrieval:fuses dense and sparse results via Reciprocal Rank Fusion.
 
 RRF produces a single ranked list from multiple retrieval strategies without
-needing to normalise their scores. Each result's contribution is 1/(k + rank),
+needing to normalize their scores. Each result's contribution is 1/(k + rank),
 where k is a tuning constant (default 60).
 
-Reference: Cormack, Clarke & Buettcher (2009) — "Reciprocal Rank Fusion
+Reference: Cormack, Clarke & Buettcher (2009):"Reciprocal Rank Fusion
 outperforms Condorcet and individual Rank Learning Methods."
 """
 
@@ -24,7 +24,7 @@ def reciprocal_rank_fusion(
 
     Args:
         result_lists: Ranked result lists from different retrievers.
-        k: RRF constant — higher values reduce the influence of top ranks.
+        k: RRF constant:higher values reduce the influence of top ranks.
         top_k: Number of final results to return.
 
     Returns:

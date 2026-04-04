@@ -45,7 +45,7 @@ The router classifies queries automatically:
 
 ### Reciprocal Rank Fusion (RRF)
 
-Instead of normalising incompatible scores from different retrievers, RRF uses rank position:
+Instead of normalizing incompatible scores from different retrievers, RRF uses rank position:
 
 ```
 RRF_score(d) = Σ 1/(k + rank_i(d))
@@ -124,7 +124,7 @@ All settings via environment variables (prefix: `RAG_`):
 |---|---|---|
 | `RAG_EMBEDDING_PROVIDER` | `openai` | Embedding provider |
 | `RAG_EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model |
-| `RAG_API_KEY` |: | API key for embeddings |
+| `RAG_API_KEY` | *(required)* | API key for embeddings |
 | `RAG_DATABASE_URL` | `postgresql+psycopg://...` | PostgreSQL + PGVector connection |
 | `RAG_DENSE_TOP_K` | `10` | Dense retriever candidate count |
 | `RAG_SPARSE_TOP_K` | `10` | Sparse retriever candidate count |

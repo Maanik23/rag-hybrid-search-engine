@@ -1,8 +1,8 @@
-"""Dynamic query router — picks the optimal retrieval strategy per query.
+"""Dynamic query router:picks the optimal retrieval strategy per query.
 
 Routes queries to dense, sparse, or hybrid retrieval based on query
-characteristics. Factual / keyword-heavy queries favour BM25; conceptual
-/ semantic queries favour vector search; ambiguous queries use both.
+characteristics. Factual / keyword-heavy queries favor BM25; conceptual
+/ semantic queries favor vector search; ambiguous queries use both.
 """
 
 from __future__ import annotations

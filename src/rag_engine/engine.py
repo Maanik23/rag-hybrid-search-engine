@@ -1,4 +1,4 @@
-"""Core search engine — ties together routing, retrieval, and fusion."""
+"""Core search engine:ties together routing, retrieval, and fusion."""
 
 from __future__ import annotations
 
