@@ -18,6 +18,9 @@ class TestQueryRouter:
     def test_quoted_phrase_routes_sparse(self) -> None:
         assert self.router.route('"connection refused"') == RetrievalMode.SPARSE
 
+    def test_apostrophe_is_not_a_quote(self) -> None:
+        assert self.router.route("What's the meaning of this concept") == RetrievalMode.DENSE
+
     def test_short_keyword_routes_sparse(self) -> None:
         assert self.router.route("FastAPI") == RetrievalMode.SPARSE
 

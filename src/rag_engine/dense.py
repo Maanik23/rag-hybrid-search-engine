@@ -20,6 +20,7 @@ class DenseRetriever:
             collection_name=settings.collection_name,
             connection=settings.database_url,
             use_jsonb=True,
+            async_mode=True,
         )
 
     async def add_documents(self, docs: list[Document]) -> None:

@@ -1,4 +1,4 @@
-"""Dynamic query router:picks the optimal retrieval strategy per query.
+"""Dynamic query router: picks the optimal retrieval strategy per query.
 
 Routes queries to dense, sparse, or hybrid retrieval based on query
 characteristics. Factual / keyword-heavy queries favor BM25; conceptual
@@ -28,7 +28,7 @@ class QueryRouter:
         sparse_hits = len(tokens & self._sparse_signals)
 
         # Quoted phrases → user wants exact match → sparse
-        if '"' in query or "'" in query:
+        if re.search(r'"[^"]+"', query):
             return RetrievalMode.SPARSE
 
         # Short, keyword-like queries → sparse
