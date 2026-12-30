@@ -32,7 +32,7 @@ graph TD
 |---|---|---|
 | **Dense** | PGVector cosine similarity on embeddings | Semantic / conceptual queries |
 | **Sparse** | BM25 term frequency ranking | Exact keywords, error codes, names |
-| **Hybrid** | Both → fused via RRF | General queries, best recall |
+| **Hybrid** | Both → fused via RRF | General queries |
 
 ### Dynamic Query Router
 
@@ -51,7 +51,7 @@ Instead of normalizing incompatible scores from different retrievers, RRF uses r
 RRF_score(d) = Σ 1/(k + rank_i(d))
 ```
 
-This produces a single ranked list that consistently outperforms either retriever alone.
+This produces a single ranked list without normalizing the scores first.
 
 ## Quick Start
 
@@ -68,6 +68,10 @@ cp .env.example .env
 
 uvicorn rag_engine.api:create_app --factory --reload
 ```
+
+The BM25 index lives in memory, so index your documents again after a restart.
+
+On Windows, start everything with `docker compose up` instead: the async PostgreSQL driver does not work with the default Windows event loop.
 
 ## API
 
@@ -103,7 +107,9 @@ from rag_engine.models import Document
 
 async def main():
     settings = Settings()
-    engine = SearchEngine(settings, OpenAIEmbeddings(api_key=settings.api_key))
+    engine = SearchEngine(settings, OpenAIEmbeddings(
+        model=settings.embedding_model, api_key=settings.api_key
+    ))
 
     await engine.index([
         Document(content="PGVector enables vector similarity search in PostgreSQL", source="docs"),
@@ -138,6 +144,8 @@ pip install -e ".[dev]"
 pytest --cov=rag_engine
 ruff check src/ tests/
 ```
+
+The end-to-end test needs PostgreSQL with PGVector and is skipped without it. Set `RAG_TEST_DATABASE_URL` to run it. CI runs it on every push.
 
 ## Tech Stack
 

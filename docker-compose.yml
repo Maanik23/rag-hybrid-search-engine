@@ -4,6 +4,8 @@ services:
     ports:
       - "8000:8000"
     env_file: .env
+    environment:
+      RAG_DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/rag_engine
     depends_on:
       postgres:
         condition: service_healthy

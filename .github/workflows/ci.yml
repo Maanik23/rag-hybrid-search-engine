@@ -13,6 +13,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
 
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      RAG_TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+
     steps:
       - uses: actions/checkout@v4
 
@@ -28,4 +40,4 @@ jobs:
         run: ruff check src/ tests/
 
       - name: Test
-        run: pytest --cov=rag_engine --cov-report=term-missing -q -k "not dense"
+        run: pytest --cov=rag_engine --cov-report=term-missing -q
